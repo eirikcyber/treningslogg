@@ -838,7 +838,7 @@ function renderProgress() {
     const match = lifts.find(l => ex.name.toLowerCase().startsWith(l.toLowerCase()));
     if (!match) return;
     ex.sets.forEach(set => {
-      const kg = parseFloat(set.kg || set);
+      const kg = parseKg(set.kg !== undefined ? set.kg : set);
       if (!isNaN(kg) && (!prs[match] || kg > prs[match])) prs[match] = kg;
     });
   }));
@@ -903,12 +903,12 @@ function getWeekFromDate(dateStr) {
   if (!dateStr) return getCurrentWeek();
   const p = dateStr.split('.');
   const d = new Date(`${p[2]}-${p[1]}-${p[0]}`);
-  const start = new Date('2026-08-07');
+  const start = new Date('2026-12-08');
   const diffDays = Math.floor((d - start) / 86400000);
   return Math.min(12, Math.max(1, Math.floor(diffDays / 7) + 1));
 }
 function getCurrentWeek() {
-  const start = new Date('2026-08-07');
+  const start = new Date('2026-12-08');
   const now = new Date();
   const diffDays = Math.floor((now - start) / 86400000);
   const week = Math.min(12, Math.max(1, Math.floor(diffDays / 7) + 1));
@@ -1016,7 +1016,7 @@ function copyLog() {
     const match = lifts.find(l => ex.name.toLowerCase().startsWith(l.toLowerCase()));
     if (!match) return;
     ex.sets.forEach(set => {
-      const kg = parseFloat(set.kg || set);
+      const kg = parseKg(set.kg !== undefined ? set.kg : set);
       if (!isNaN(kg) && (!prs[match] || kg > prs[match])) prs[match] = kg;
     });
   }));
